@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Space Grotesk", system-ui, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+  
+  --color-neon-blue: #25F4EE;
+  --color-fb-blue: #1877F2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    user-select: none;
+  }
+
+  body {
+    background-color: #030712; /* Rich deeply-dark background appropriate for 2026 layout */
+    color: #f3f4f6;
+  }
+
+  /* Custom styled ultra-modern narrow scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 99px;
+    border: 1px solid #0f172a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+
+  ::selection {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+}
+
+/* Custom interactive animation systems for 2026 aesthetics */
+@layer utilities {
+  .glow-card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glow-card:hover {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .interactive-glow-border {
+    position: relative;
+  }
+  
+  .interactive-glow-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.3), rgba(99, 102, 241, 0.1), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Refined ambient color stream */
+  .color-stream {
+    background: linear-gradient(90deg, #3b82f6, #6366f1, #25f4ee);
+    background-size: 200% auto;
+    animation: streamAnimation 6s linear infinite;
+  }
+}
+
+@keyframes streamAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

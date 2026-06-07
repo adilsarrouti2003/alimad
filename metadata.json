@@ -1,0 +1,6 @@
+{
+  "name": "Alimad Équipement",
+  "description": "Site officiel d'Alimad Équipement - Excellence et Expertise en Carrosserie Industrielle, Frigorifique et Caisses Spéciales au Maroc (Benslimane).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
